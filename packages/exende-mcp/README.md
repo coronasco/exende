@@ -10,7 +10,7 @@ Zero dependencies. Works with no setup (free tools), with an API key, or pay-per
 
 ## Quick start
 
-The commands below use the npm release. Until version 1.0.0 is published, use the [source installation instructions](https://www.exende.dev/docs/mcp).
+The commands below run the [published npm package](https://www.npmjs.com/package/exende-mcp). See the [installation guide](https://www.exende.dev/docs/mcp) for client configuration and a source checkout option.
 
 ### Codex
 
@@ -39,7 +39,7 @@ Add to your MCP config (`claude_desktop_config.json`, `.cursor/mcp.json`, …):
 }
 ```
 
-To run directly from a checkout before the npm release, replace `npx -y exende-mcp` with `node /absolute/path/to/exende-mcp/src/index.js`. For a JSON configuration, set `command` to `node` and `args` to an array containing the absolute path. Free tools work without credentials.
+To run directly from a source checkout, replace `npx -y exende-mcp` with `node /absolute/path/to/exende-mcp/src/index.js`. For a JSON configuration, set `command` to `node` and `args` to an array containing the absolute path. Free tools work without credentials.
 
 Then ask things like:
 
