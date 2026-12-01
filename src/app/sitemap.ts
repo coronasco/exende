@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteConfig.url}/coverage`, lastModified: updatedPublicPage, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${siteConfig.url}/pricing`, lastModified: updatedPublicPage, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${siteConfig.url}/docs`, lastModified, changeFrequency: "weekly" as const, priority: 0.8 },
+    { url: `${siteConfig.url}/docs/mcp`, lastModified: new Date("2026-12-01T00:00:00.000Z"), changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${siteConfig.url}/docs/jobs`, lastModified, changeFrequency: "weekly" as const, priority: 0.85 },
     { url: `${siteConfig.url}/docs/jobs-intelligence`, lastModified: new Date("2026-10-19T00:00:00.000Z"), changeFrequency: "weekly" as const, priority: 0.85 },
     { url: `${siteConfig.url}/docs/test-inbox`, lastModified: new Date("2026-10-20T00:00:00.000Z"), changeFrequency: "weekly" as const, priority: 0.85 },

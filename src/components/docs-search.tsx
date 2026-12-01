@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { jobsIntelligenceEndpoints } from "@/content/jobs-intelligence";
 
 const searchItems = [
+  { label: "Exende MCP server", detail: "Use with Codex, Claude or Cursor", href: "/docs/mcp" },
   { label: "Choose a product", detail: "Jobs Data and infrastructure APIs", href: "/docs" },
   { label: "Jobs Data public overview", detail: "GET /v1/public/overview", href: "/docs/jobs#public-overview" },
   { label: "Jobs Data search response", detail: "Job fields and pagination", href: "/docs/jobs#response" },

@@ -1,0 +1,48 @@
+{
+  "name": "exende-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Exende: live hiring intelligence from company career pages, hiring signals for sales and recruiting, plus agent infrastructure (webhook receiver, durable retries, URL-to-Markdown, test inbox). Pay per call with x402 or use an API key.",
+  "mcpName": "dev.exende/mcp",
+  "type": "module",
+  "bin": {
+    "exende-mcp": "src/index.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test --test-timeout=30000 test/crypto.test.js test/e2e.test.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-agents",
+    "jobs",
+    "hiring",
+    "job-data",
+    "hiring-signals",
+    "sales-intelligence",
+    "x402",
+    "webhook",
+    "claude",
+    "cursor"
+  ],
+  "homepage": "https://www.exende.dev",
+  "bugs": {
+    "email": "support@exende.dev"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coronasco/exende.git",
+    "directory": "packages/exende-mcp"
+  }
+}

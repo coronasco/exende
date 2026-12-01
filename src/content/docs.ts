@@ -5,6 +5,7 @@ export const docsGroups = [
     label: "Start",
     items: [
       { label: "Documentation", href: "/docs" },
+      { label: "Use with Codex, Claude or Cursor", href: "/docs/mcp" },
       { label: "x402 payments", href: "/docs/x402" },
       { label: "API surface", href: "/api" },
     ],
@@ -85,6 +86,7 @@ export const docsNavigation = docsGroups.reduce<{ label: string; href: string }[
 
 export const docsSequence = [
   { label: "Documentation", href: "/docs" },
+  { label: "MCP quickstart", href: "/docs/mcp" },
   { label: "Jobs Data API", href: "/docs/jobs" },
   { label: "Jobs Intelligence", href: "/docs/jobs-intelligence" },
   { label: "Test Inbox", href: "/docs/test-inbox" },
