@@ -15,11 +15,12 @@ export const metadata: Metadata = {
 };
 
 const toc = [
-  { id: "get-server", label: "Get the server" },
+  { id: "get-server", label: "Install from npm" },
   { id: "codex", label: "Codex" },
   { id: "claude", label: "Claude" },
   { id: "cursor", label: "Cursor" },
   { id: "first-call", label: "Try a free tool" },
+  { id: "from-source", label: "Run from source" },
 ];
 
 const setup = [
@@ -32,8 +33,8 @@ const setup = [
 const desktopConfig = JSON.stringify({
   mcpServers: {
     exende: {
-      command: "node",
-      args: ["/absolute/path/to/exende/packages/exende-mcp/src/index.js"],
+      command: "npx",
+      args: ["-y", "exende-mcp"],
       env: { EXENDE_TOOLSETS: "public" },
     },
   },
@@ -49,26 +50,24 @@ export default function McpGuide() {
       intro="Ask your agent which companies are hiring, where roles are open and when the data was last observed. Start with two public tools that need no account, wallet or API key."
       updatedAt="December 1, 2026" toc={toc}>
       <section id="get-server" className="space-y-4">
-        <h2 className={heading}>Get the server</h2>
-        <p className={detail}>Use Node.js 24 and Git. In a terminal, download the source and run its offline tests. The last command prints the absolute path to the server for your client configuration.</p>
-        <CodeBlock code={setup} language="Shell" />
-        <p className={detail}>The npm launch command is <code>npx -y exende-mcp</code> once Exende publishes the package. Until the release is confirmed, install from the <a href={sourceUrl} className="underline">official source</a>.</p>
+        <h2 className={heading}>Install from npm</h2>
+        <p className={detail}>Install Node.js 24 with npm, then choose your client below. Your client runs <code>npx -y exende-mcp</code> to download and start the <a href="https://www.npmjs.com/package/exende-mcp" className="underline">Exende MCP server</a> over stdio.</p>
       </section>
       <section id="codex" className={section}>
         <h2 className={heading}>Codex</h2>
-        <p className={detail}>From the server directory, add Exende to the Codex CLI. Run <code>codex mcp list</code> to check that it is enabled, then open a session.</p>
-        <CodeBlock language="Shell · macOS / Linux" code={'codex mcp add exende --env EXENDE_TOOLSETS=public -- node "$PWD/src/index.js"'} />
+        <p className={detail}>Add Exende to the Codex CLI. Run <code>codex mcp list</code> to check that it is enabled, then open a session.</p>
+        <CodeBlock language="Shell" code="codex mcp add exende --env EXENDE_TOOLSETS=public -- npx -y exende-mcp" />
       </section>
       <section id="claude" className={section}>
         <h2 className={heading}>Claude</h2>
-        <p className={detail}>For Claude Code, run this from the same directory. The user scope makes the server available from your other projects. Check it with <code>claude mcp list</code>.</p>
-        <CodeBlock language="Shell · macOS / Linux" code={'claude mcp add --transport stdio --scope user --env EXENDE_TOOLSETS=public exende -- node "$PWD/src/index.js"'} />
+        <p className={detail}>For Claude Code, add Exende with the command below. The user scope makes the server available from your other projects. Check it with <code>claude mcp list</code>.</p>
+        <CodeBlock language="Shell" code="claude mcp add --env EXENDE_TOOLSETS=public --transport stdio --scope user exende -- npx -y exende-mcp" />
         <p className={detail}>For Claude Desktop, open Settings → Developer → Edit Config. Merge the <code>exende</code> entry below into <code>claude_desktop_config.json</code> and restart Claude.</p>
         <CodeBlock language="JSON" title="Claude Desktop" code={desktopConfig} />
       </section>
       <section id="cursor" className={section}>
         <h2 className={heading}>Cursor</h2>
-        <p className={detail}>Merge this entry into your project’s <code>.cursor/mcp.json</code>. Replace the example path with the absolute path printed during setup. If your editor cannot find Node, use the absolute path to the Node.js executable as the command.</p>
+        <p className={detail}>Merge this entry into your project’s <code>.cursor/mcp.json</code>. Open Cursor’s MCP settings to confirm that the Exende tools are available.</p>
         <CodeBlock language="JSON" title=".cursor/mcp.json" code={desktopConfig} />
       </section>
       <section id="first-call" className={section}>
@@ -76,6 +75,12 @@ export default function McpGuide() {
         <p className={detail}>Ask “Use <code>exende_overview</code> to show the current job count and the latest observation time.” Then try “Use <code>exende_quick_search</code> to find platform engineering jobs in Berlin.” The search returns a summary and up to five sample listings.</p>
         <p className={detail}>For full job records, company hiring activity and listing history, enable the <code>data</code> toolset and supply <code>EXENDE_API_KEY</code> through your client’s private environment. <Link className="underline" href="/docs/jobs">Jobs Data guide</Link></p>
         <p className={detail}>The <code>intel</code> and <code>agent</code> toolsets add hiring reports, webhook receivers, retries and test inboxes. Paid calls use USDC on Base. The server defaults to a $0.25 per-call cap and a $1 session budget. <Link className="underline" href="/docs/x402">x402 payments guide</Link></p>
+      </section>
+      <section id="from-source" className={section}>
+        <h2 className={heading}>Run from source</h2>
+        <p className={detail}>To develop or inspect the server, clone the <a href={sourceUrl} className="underline">official repository</a> and run its offline tests. The last command prints the absolute path to the server.</p>
+        <CodeBlock code={setup} language="Shell" />
+        <p className={detail}>In the client command above, replace <code>npx -y exende-mcp</code> with <code>node &quot;/absolute/path/to/src/index.js&quot;</code> using the printed path. For a JSON configuration, use <code>node</code> as the command and supply the path as the only argument.</p>
       </section>
     </DocsFrame>
   );
