@@ -9,7 +9,7 @@ import Link from "next/link";
 import "./docs-guide.css";
 
 const guides = {
-  "/docs": "network", "/docs/jobs": "records", "/docs/jobs-intelligence": "intelligence",
+  "/docs": "network", "/docs/mcp": "network", "/docs/jobs": "records", "/docs/jobs-intelligence": "intelligence",
   "/docs/callback": "callback", "/docs/retry": "retry", "/docs/resolve": "resolve",
   "/docs/test-inbox": "inbox", "/docs/x402": "payment",
 } as const;

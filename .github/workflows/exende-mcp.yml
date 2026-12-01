@@ -1,0 +1,34 @@
+name: Validate Exende MCP
+on:
+  pull_request:
+    paths:
+      - 'packages/exende-mcp/**'
+      - '.github/workflows/exende-mcp.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/exende-mcp/**'
+      - '.github/workflows/exende-mcp.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/exende-mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm pack --dry-run
+      - name: Validate registry manifest with the official publisher
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location -o publisher.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz
+          echo 'ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  publisher.tgz' | sha256sum --check
+          tar -xzf publisher.tgz
+          cd "$GITHUB_WORKSPACE/packages/exende-mcp"
+          "$RUNNER_TEMP/mcp-publisher" validate server.json
